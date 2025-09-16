@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什么 - 添加</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .add-form {
+            padding: 20px;
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #8E8E93;
+            font-size: 14px;
+        }
+
+        .image-upload {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #C7C7CC;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload i {
+            font-size: 48px;
+            color: #C7C7CC;
+            margin-bottom: 10px;
+        }
+
+        .image-upload-text {
+            color: #8E8E93;
+            font-size: 14px;
+        }
+
+        .preview-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5E5EA;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            background: white;
+        }
+
+        .form-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: var(--background-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag i {
+            cursor: pointer;
+            color: #8E8E93;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 30px;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            background: #C7C7CC;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-full"></i>
+        </div>
+    </div>
+
+    <!-- 页面内容 -->
+    <div class="page-content">
+        <form class="add-form">
+            <div class="form-header">
+                <h1 class="form-title">添加美食</h1>
+                <p class="form-subtitle">分享你喜欢的美食，让更多人发现它</p>
+            </div>
+
+            <!-- 图片上传 -->
+            <div class="image-upload">
+                <i class="fas fa-camera"></i>
+                <span class="image-upload-text">点击上传图片</span>
+                <img class="preview-image" src="" alt="">
+                <input type="file" hidden accept="image/*">
+            </div>
+
+            <!-- 表单字段 -->
+            <div class="form-group">
+                <label class="form-label">美食名称</label>
+                <input type="text" class="form-input" placeholder="给这道美食起个名字">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">分类</label>
+                <select class="form-select">
+                    <option value="">选择分类</option>
+                    <option value="chinese">中式料理</option>
+                    <option value="japanese">日式料理</option>
+                    <option value="korean">韩式料理</option>
+                    <option value="western">西式料理</option>
+                    <option value="fastfood">快餐小吃</option>
+                    <option value="dessert">甜点饮品</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">描述</label>
+                <textarea class="form-textarea" placeholder="介绍一下这道美食..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">标签</label>
+                <input type="text" class="form-input" placeholder="输入标签，按回车添加">
+                <div class="tags-container">
+                    <div class="tag">
+                        美味 <i class="fas fa-times"></i>
+                    </div>
+                    <div class="tag">
+                        推荐 <i class="fas fa-times"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">发布</button>
+        </form>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="home.html" class="tab-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="category.html" class="tab-item">
+            <i class="fas fa-th-large"></i>
+            <span>分类</span>
+        </a>
+        <a href="add.html" class="tab-item active">
+            <i class="fas fa-plus-circle"></i>
+            <span>添加</span>
+        </a>
+        <a href="favorites.html" class="tab-item">
+            <i class="far fa-heart"></i>
+            <span>收藏</span>
+        </a>
+        <a href="profile.html" class="tab-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 获取当前时间
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                          now.getMinutes().toString().padStart(2, '0');
+            document.querySelector('.time').textContent = timeStr;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 图片上传预览
+        const imageUpload = document.querySelector('.image-upload');
+        const fileInput = imageUpload.querySelector('input[type="file"]');
+        const previewImage = imageUpload.querySelector('.preview-image');
+
+        imageUpload.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // 标签管理
+        const tagInput = document.querySelector('.form-input[placeholder*="标签"]');
+        const tagsContainer = document.querySelector('.tags-container');
+
+        tagInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.target.value.trim()) {
+                e.preventDefault();
+                addTag(e.target.value.trim());
+                e.target.value = '';
+            }
+        });
+
+        function addTag(text) {
+            const tag = document.createElement('div');
+            tag.className = 'tag';
+            tag.innerHTML = `${text} <i class="fas fa-times"></i>`;
+            
+            tag.querySelector('i').addEventListener('click', () => {
+                tag.remove();
+            });
+
+            tagsContainer.appendChild(tag);
+        }
+
+        // 表单提交
+        document.querySelector('.add-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // 这里添加表单提交逻辑
+            alert('美食添加成功！');
+        });
+    </script>
+</body>
+</html>

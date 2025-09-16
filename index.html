@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什么</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, 390px);
+            gap: 40px;
+            padding: 40px;
+            justify-content: center;
+        }
+        
+        .preview-item {
+            text-align: center;
+        }
+        
+        .preview-label {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <!-- 首页预览 -->
+        <div class="preview-item">
+            <div class="iphone-container">
+                <iframe src="pages/home.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+            <div class="preview-label">首页</div>
+        </div>
+
+        <!-- 分类页预览 -->
+        <div class="preview-item">
+            <div class="iphone-container">
+                <iframe src="pages/category.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+            <div class="preview-label">分类</div>
+        </div>
+
+        <!-- 收藏页预览 -->
+        <div class="preview-item">
+            <div class="iphone-container">
+                <iframe src="pages/favorites.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+            <div class="preview-label">收藏</div>
+        </div>
+
+        <!-- 添加页预览 -->
+        <div class="preview-item">
+            <div class="iphone-container">
+                <iframe src="pages/add.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+            <div class="preview-label">添加</div>
+        </div>
+
+        <!-- 个人中心预览 -->
+        <div class="preview-item">
+            <div class="iphone-container">
+                <iframe src="pages/profile.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+            <div class="preview-label">我的</div>
+        </div>
+    </div>
+</body>
+</html>

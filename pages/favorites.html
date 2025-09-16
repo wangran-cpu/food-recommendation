@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什么 - 收藏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .favorites-header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .sort-button {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .favorites-list {
+            padding: 15px;
+        }
+
+        .favorite-item {
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .favorite-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .favorite-content {
+            padding: 15px;
+        }
+
+        .favorite-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .favorite-category {
+            color: #8E8E93;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .favorite-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #8E8E93;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn.liked {
+            color: #FF3B30;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            color: #8E8E93;
+            margin-bottom: 20px;
+        }
+
+        .empty-text {
+            color: #8E8E93;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-full"></i>
+        </div>
+    </div>
+
+    <!-- 页面内容 -->
+    <div class="page-content">
+        <!-- 收藏页头部 -->
+        <div class="favorites-header">
+            <h1 class="header-title">我的收藏</h1>
+            <button class="sort-button">
+                <i class="fas fa-sort"></i>
+                <span>排序</span>
+            </button>
+        </div>
+
+        <!-- 收藏列表 -->
+        <div class="favorites-list">
+            <div class="favorite-item">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d" alt="红烧牛肉面" class="favorite-image">
+                <div class="favorite-content">
+                    <h3 class="favorite-name">红烧牛肉面</h3>
+                    <div class="favorite-category">中式料理</div>
+                    <div class="favorite-actions">
+                        <button class="action-btn liked">
+                            <i class="fas fa-heart"></i>
+                            <span>已收藏</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>分享</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="favorite-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="意大利披萨" class="favorite-image">
+                <div class="favorite-content">
+                    <h3 class="favorite-name">意大利披萨</h3>
+                    <div class="favorite-category">西式料理</div>
+                    <div class="favorite-actions">
+                        <button class="action-btn liked">
+                            <i class="fas fa-heart"></i>
+                            <span>已收藏</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>分享</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div class="empty-state">
+            <i class="far fa-heart empty-icon"></i>
+            <p class="empty-text">还没有收藏任何美食哦</p>
+            <button class="btn">去发现美食</button>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="home.html" class="tab-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="category.html" class="tab-item">
+            <i class="fas fa-th-large"></i>
+            <span>分类</span>
+        </a>
+        <a href="add.html" class="tab-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>添加</span>
+        </a>
+        <a href="favorites.html" class="tab-item active">
+            <i class="far fa-heart"></i>
+            <span>收藏</span>
+        </a>
+        <a href="profile.html" class="tab-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 获取当前时间
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                          now.getMinutes().toString().padStart(2, '0');
+            document.querySelector('.time').textContent = timeStr;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 收藏/取消收藏功能
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            if (btn.querySelector('.fa-heart')) {
+                btn.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    const text = this.querySelector('span');
+                    if (this.classList.contains('liked')) {
+                        this.classList.remove('liked');
+                        icon.classList.replace('fas', 'far');
+                        text.textContent = '收藏';
+                    } else {
+                        this.classList.add('liked');
+                        icon.classList.replace('far', 'fas');
+                        text.textContent = '已收藏';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

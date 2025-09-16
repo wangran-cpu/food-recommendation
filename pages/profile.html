@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什么 - 个人中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .profile-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-id {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .stats-container {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8E8E93;
+            margin-top: 5px;
+        }
+
+        .menu-list {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #F2F2F7;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-icon {
+            width: 24px;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        .menu-text {
+            flex-grow: 1;
+            font-size: 16px;
+        }
+
+        .menu-arrow {
+            color: #C7C7CC;
+        }
+
+        .settings-section {
+            margin-top: 15px;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .settings-header {
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #8E8E93;
+            background: #F2F2F7;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #F2F2F7;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            flex-grow: 1;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 51px;
+            height: 31px;
+            border-radius: 16px;
+            background: #E9E9EA;
+            transition: background-color 0.2s;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary-color);
+        }
+
+        .toggle-switch::before {
+            content: '';
+            position: absolute;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: white;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+
+        .toggle-switch.active::before {
+            transform: translateX(20px);
+        }
+
+        .logout-button {
+            margin: 20px;
+            width: calc(100% - 40px);
+            padding: 15px;
+            background: #FF3B30;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-full"></i>
+        </div>
+    </div>
+
+    <!-- 页面内容 -->
+    <div class="page-content">
+        <!-- 个人信息头部 -->
+        <div class="profile-header">
+            <img src="https://i.pravatar.cc/150" alt="头像" class="profile-avatar">
+            <h2 class="profile-name">李小明</h2>
+            <p class="profile-id">ID: 888888</p>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-value">128</div>
+                <div class="stat-label">收藏</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">56</div>
+                <div class="stat-label">发布</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">32</div>
+                <div class="stat-label">历史</div>
+            </div>
+        </div>
+
+        <!-- 功能菜单 -->
+        <div class="menu-list">
+            <div class="menu-item">
+                <i class="fas fa-history menu-icon"></i>
+                <span class="menu-text">浏览历史</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-utensils menu-icon"></i>
+                <span class="menu-text">偏好设置</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-ban menu-icon"></i>
+                <span class="menu-text">忌口管理</span>
+                <i class="fas fa-chevron-right menu-arrow"></i>
+            </div>
+        </div>
+
+        <!-- 设置区域 -->
+        <div class="settings-section">
+            <div class="settings-header">设置</div>
+            <div class="setting-item">
+                <span class="setting-label">接收推送通知</span>
+                <div class="toggle-switch active"></div>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">允许定位</span>
+                <div class="toggle-switch"></div>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label">深色模式</span>
+                <div class="toggle-switch"></div>
+            </div>
+        </div>
+
+        <!-- 退出按钮 -->
+        <button class="logout-button">退出登录</button>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="home.html" class="tab-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="category.html" class="tab-item">
+            <i class="fas fa-th-large"></i>
+            <span>分类</span>
+        </a>
+        <a href="add.html" class="tab-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>添加</span>
+        </a>
+        <a href="favorites.html" class="tab-item">
+            <i class="far fa-heart"></i>
+            <span>收藏</span>
+        </a>
+        <a href="profile.html" class="tab-item active">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 获取当前时间
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                          now.getMinutes().toString().padStart(2, '0');
+            document.querySelector('.time').textContent = timeStr;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 切换开关
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        // 退出登录
+        document.querySelector('.logout-button').addEventListener('click', () => {
+            if (confirm('确定要退出登录吗？')) {
+                // 这里添加退出登录逻辑
+                alert('已退出登录');
+            }
+        });
+    </script>
+</body>
+</html>

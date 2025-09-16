@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天吃什么 - 分类</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .category-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .category-count {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .search-bar {
+            margin: 15px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8E8E93;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <span class="time">9:41</span>
+        <div class="icons">
+            <i class="fas fa-signal"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-battery-full"></i>
+        </div>
+    </div>
+
+    <!-- 页面内容 -->
+    <div class="page-content">
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="搜索美食...">
+        </div>
+
+        <!-- 分类网格 -->
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1555126634-323283e090fa" alt="中式料理" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">中式料理</div>
+                    <div class="category-count">108 个选择</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d" alt="日式料理" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">日式料理</div>
+                    <div class="category-count">86 个选择</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df" alt="韩式料理" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">韩式料理</div>
+                    <div class="category-count">64 个选择</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="西式料理" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">西式料理</div>
+                    <div class="category-count">92 个选择</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae" alt="快餐小吃" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">快餐小吃</div>
+                    <div class="category-count">156 个选择</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543" alt="甜点饮品" class="category-image">
+                <div class="category-overlay">
+                    <div class="category-name">甜点饮品</div>
+                    <div class="category-count">78 个选择</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="home.html" class="tab-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="category.html" class="tab-item active">
+            <i class="fas fa-th-large"></i>
+            <span>分类</span>
+        </a>
+        <a href="add.html" class="tab-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>添加</span>
+        </a>
+        <a href="favorites.html" class="tab-item">
+            <i class="far fa-heart"></i>
+            <span>收藏</span>
+        </a>
+        <a href="profile.html" class="tab-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 获取当前时间
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                          now.getMinutes().toString().padStart(2, '0');
+            document.querySelector('.time').textContent = timeStr;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
